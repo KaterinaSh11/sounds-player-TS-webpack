@@ -1,0 +1,17 @@
+node_modules
+dist/
+build/
+.cache/
+.parcel-cache/
+.env
+.env.local
+.env.development
+.env.production
+.DS_Store
+Thumbs.db
+vscode/
+.idea/
+*.swp
+*.swo
+.eslintcache
+*.log
