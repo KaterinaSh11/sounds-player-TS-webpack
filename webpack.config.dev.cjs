@@ -14,7 +14,7 @@ module.exports = merge(commonConfig, {
   },
   plugins: [
     new ESLintPlugin({
-       extensions: ['js', 'jsx'],
+       extensions: ['ts', 'jsx'],
      })
   ]
 })

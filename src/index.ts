@@ -13,7 +13,13 @@ import cloudSnow from './assets/icons/cloud-snow.svg';
 import sun from './assets/icons/sun.svg';
 import pause from './assets/icons/pause.svg';
 
-const themes = {
+interface Theme {
+  audio: string;
+  background: string;
+  icon: string;
+}
+
+const themes: Record<string, Theme> = {
   rain: { audio: rainSound, background: rainBg, icon: cloudRain },
   summer: { audio: summerSound, background: summerBg, icon: sun },
   winter: { audio: winterSound, background: winterBg, icon: cloudSnow },
@@ -21,17 +27,14 @@ const themes = {
 
 const audio = new Audio();
 audio.loop = true;
-let currentSound = null;
+let currentSound: string | null = null;
 let isPlaying = false;
 let volume = 0.5;
 
-const controls = document.getElementById('controls');
-const volumeInput = document.getElementById('volume');
+const controls = document.getElementById('controls') as HTMLDivElement;
+const volumeInput = document.getElementById('volume') as HTMLInputElement;
 
-console.log('volume', volumeInput);
-console.log('audio', audio);
-
-function handlePlay(key) {
+function handlePlay(key: string): void {
   if (currentSound === key) {
     if (audio.paused) {
       audio.play();
@@ -59,12 +62,13 @@ function handlePlay(key) {
   updateButtons();
 }
 
-function handleVolumeChange(e) {
-  volume = e.target.value;
+function handleVolumeChange(e: Event): void {
+  const target = e.target as HTMLInputElement;
+  volume = parseFloat(target.value);
   audio.volume = volume;
 }
 
-function renderButtons() {
+function renderButtons(): void {
   Object.keys(themes).forEach(key => {
     const button = document.createElement('button');
     button.style.backgroundImage = `url(${themes[key].background})`;
@@ -72,8 +76,6 @@ function renderButtons() {
     const img = document.createElement('img');
     img.src = themes[key].icon;
     img.alt = key;
-    console.log('img.src', img.src);
-    console.log('img.alt', img.alt);
 
     button.appendChild(img);
     button.addEventListener('click', () => handlePlay(key));
@@ -82,12 +84,12 @@ function renderButtons() {
   });
 }
 
-function updateButtons() {
+function updateButtons(): void {
   const buttons = controls.querySelectorAll('button');
 
   buttons.forEach((button, index) => {
     const key = Object.keys(themes)[index];
-    const img = button.querySelector('img');
+    const img = button.querySelector('img') as HTMLImageElement;
     img.src = currentSound === key && isPlaying ? pause : themes[key].icon;
   });
 }
